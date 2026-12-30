@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Demo 3: Landing Page "AI Automation Agency" + Form kết nối n8n (Next.js)
 
-## Getting Started
+Trang Landing Page giao diện tối (dark mode) hiện đại, xây dựng bằng **Next.js (App Router) + TypeScript + Tailwind CSS**. Form liên hệ gọi API Route `/api/lead`:
+- **Nếu đã cấu hình `N8N_WEBHOOK_URL`:** Chuyển tiếp thẳng dữ liệu sang **Webhook của Demo 1** để chạy OpenAI, Google Sheets, Gmail & Telegram.
+- **Nếu chưa cấu hình `N8N_WEBHOOK_URL`:** Tự động chạy **Demo Mode** trả về bản xem trước AI chấm điểm (`Hot / Warm / Cold`), tóm tắt nhu cầu và email phản hồi mẫu để bạn quay video demo ngay lập tức.
 
-First, run the development server:
+---
 
-```bash
+## 1. Chạy thử trên máy (Local)
+
+```powershell
+cd c:\Users\phamt\Documents\Upwork\demo-3-agency-landing
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Mở trình duyệt tại `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 2. Kết nối Live với Demo 1 (n8n)
 
-## Learn More
+1. Copy file `.env.example` thành `.env.local`.
+2. Dán **Production Webhook URL** của workflow Demo 1 vào:
+   ```env
+   N8N_WEBHOOK_URL=https://your-n8n-instance/webhook/lead-intake
+   ```
+3. Khởi động lại `npm run dev` (hoặc thêm biến môi trường này trên Vercel).
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 3. Deploy miễn phí lên Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Đẩy thư mục `demo-3-agency-landing` lên một repo **GitHub** (nhớ không commit `.env.local`).
+2. Vào [vercel.com](https://vercel.com) → **Add New → Project** → chọn repo GitHub vừa tạo.
+3. *(Tùy chọn)* Thêm biến môi trường `N8N_WEBHOOK_URL` trong mục **Environment Variables**.
+4. Bấm **Deploy** → lấy link live `https://ten-du-an.vercel.app` để dán trực tiếp vào **Portfolio Upwork**!
